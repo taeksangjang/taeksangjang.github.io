@@ -1,6 +1,7 @@
 ---
 layout: cv
 main_label: CV page
+footer_fixed: false
 permalink: /cv/
 title: cv
 nav: true

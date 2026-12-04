@@ -62,6 +62,15 @@ async function main() {
       });
       await frame.waitForFunction(() => PDFViewerApplication.pdfViewer.getPageView(0).renderingState === 3);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      assert.equal(
+        await page.evaluate(() => {
+          const viewer = document.getElementById("cv-pdf-viewer").getBoundingClientRect();
+          const footer = document.querySelector("footer").getBoundingClientRect();
+          return footer.top < viewer.bottom && footer.bottom > viewer.top;
+        }),
+        false,
+        "Footer must not cover the PDF viewer"
+      );
       const pdf = await context.request.get(`${origin}/assets/pdf/Jang_Taeksang_CV.pdf`);
       assert.equal(pdf.status(), 200);
       assert.equal(
