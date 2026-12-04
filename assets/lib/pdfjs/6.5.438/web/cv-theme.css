@@ -1,1 +1,27 @@
-:root{--button-primary-bg-color:#a9009a;--button-primary-fg-color:#fff;--button-primary-hover-bg-color:#8c007f;--button-primary-hover-fg-color:#fff}#viewerContainer{background-color:#e5e7eb}#editorModeButtons{display:none!important}.cv-control-label{display:inline-flex;align-items:center;white-space:nowrap}@media(max-width:560px){.cv-zoom-label{display:none}}
+/* CV reader skin. Preserve PDF.js controls, localization and focus styles. */
+:root {
+  --button-primary-bg-color: #a9009a;
+  --button-primary-fg-color: #fff;
+  --button-primary-hover-bg-color: #8c007f;
+  --button-primary-hover-fg-color: #fff;
+}
+
+#viewerContainer {
+  background-color: #e5e7eb;
+}
+
+#editorModeButtons {
+  display: none !important;
+}
+
+.cv-control-label {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .cv-zoom-label {
+    display: none;
+  }
+}

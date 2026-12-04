@@ -17,6 +17,12 @@ skin. The upstream renderer, worker, localization and viewer modules are unchang
 The configuration labels the viewer's main landmark separately from the CV page.
 It also provides visible labels for the page number and zoom fields.
 
+`jekyll-minifier.exclude` must include `assets/lib/pdfjs/**`: its CSS compressor
+does not preserve the viewer's modern styles. Every build runs
+`python3 bin/check-pdfjs-build.py --restore` after all asset processors to copy the
+bundle verbatim and enforce byte-for-byte preservation of its runtime assets.
+Running without `--restore` checks the built files without modifying them.
+
 On an upgrade, verify Mozilla's release digest, extract the complete matching
 legacy build, reapply these changes, update the iframe version in the CV layout,
 and run the CV browser and accessibility checks. Never mix worker/API versions.

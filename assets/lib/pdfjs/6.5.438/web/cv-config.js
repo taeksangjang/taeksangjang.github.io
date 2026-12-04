@@ -1,1 +1,39 @@
-(()=>{function e(t){function n(e,t,n=""){const o=document.getElementById(e),a=document.createElement("label");a.htmlFor=e,a.textContent=t,a.className=`toolbarLabel cv-control-label ${n}`,o.parentElement.before(a)}if(t.detail?.source!==window)return;const o=window.PDFViewerApplicationOptions;o.set("disablePreferences",!0),o.set("defaultUrl",""),o.set("defaultZoomValue","page-width"),o.set("enableScripting",!1),o.set("annotationEditorMode",-1);const a=document.getElementById("mainContainer");a.setAttribute("role","main"),a.setAttribute("aria-label","CV document"),n("pageNumber","Page"),n("scaleSelect","Zoom","cv-zoom-label"),document.removeEventListener("webviewerloaded",e);try{parent.document.removeEventListener("webviewerloaded",e)}catch{}}if(document.addEventListener("webviewerloaded",e),parent!==window)try{parent.document.addEventListener("webviewerloaded",e)}catch{}})();
+/* Site-specific PDF.js configuration; keep the upstream renderer unchanged. */
+(() => {
+  function configure(event) {
+    if (event.detail?.source !== window) return;
+    const options = window.PDFViewerApplicationOptions;
+    options.set("disablePreferences", true);
+    options.set("defaultUrl", "");
+    options.set("defaultZoomValue", "page-width");
+    options.set("enableScripting", false);
+    options.set("annotationEditorMode", -1);
+    const main = document.getElementById("mainContainer");
+    main.setAttribute("role", "main");
+    main.setAttribute("aria-label", "CV document");
+    function labelControl(id, text, className = "") {
+      const control = document.getElementById(id);
+      const label = document.createElement("label");
+      label.htmlFor = id;
+      label.textContent = text;
+      label.className = `toolbarLabel cv-control-label ${className}`;
+      control.parentElement.before(label);
+    }
+    labelControl("pageNumber", "Page");
+    labelControl("scaleSelect", "Zoom", "cv-zoom-label");
+    document.removeEventListener("webviewerloaded", configure);
+    try {
+      parent.document.removeEventListener("webviewerloaded", configure);
+    } catch {
+      // A standalone viewer still receives the event in its own document.
+    }
+  }
+  document.addEventListener("webviewerloaded", configure);
+  if (parent !== window) {
+    try {
+      parent.document.addEventListener("webviewerloaded", configure);
+    } catch {
+      // PDF.js falls back to dispatching locally for a cross-origin parent.
+    }
+  }
+})();
