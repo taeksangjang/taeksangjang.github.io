@@ -99,7 +99,7 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
-          python3 bin/check-pdfjs-build.py
+          python3 bin/check-pdfjs-build.py --restore
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4

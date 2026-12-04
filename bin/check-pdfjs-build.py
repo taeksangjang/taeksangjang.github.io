@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
-"""Reject PDF.js runtime assets modified by the site's build/minifiers."""
+"""Preserve and verify the PDF.js bundle after the site's asset processors."""
 
+import argparse
 from pathlib import Path
+import shutil
 import sys
 
 root = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--restore", action="store_true", help="Copy the verified bundle after site processing")
+args = parser.parse_args()
+if args.restore:
+    shutil.copytree(root / "assets/lib/pdfjs", root / "_site/assets/lib/pdfjs", dirs_exist_ok=True)
 extensions = {".html", ".css", ".js", ".mjs", ".json", ".ftl", ".wasm"}
 count = 0
 for source in (root / "assets/lib/pdfjs").rglob("*"):

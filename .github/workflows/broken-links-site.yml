@@ -45,7 +45,7 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
-          python3 bin/check-pdfjs-build.py
+          python3 bin/check-pdfjs-build.py --restore
       - name: Link Checker 🔗
         uses: lycheeverse/lychee-action@v2.0.2
         with:
