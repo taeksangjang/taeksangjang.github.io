@@ -14,6 +14,8 @@ async function main() {
     headless: true,
     args: ["--no-sandbox", "--disable-dev-shm-usage"],
   });
+  let currentPage;
+  let currentName;
   try {
     for (const [name, width, height] of [
       ["desktop", 1280, 900],
@@ -21,6 +23,8 @@ async function main() {
     ]) {
       const context = await browser.newContext({ viewport: { width, height }, isMobile: name === "mobile", colorScheme: "light" });
       const page = await context.newPage();
+      currentPage = page;
+      currentName = name;
       await page.goto(`${origin}/cv/`, { waitUntil: "domcontentloaded" });
       const iframe = await page.locator("#cv-pdf-viewer").elementHandle();
       const frame = await iframe.contentFrame();
@@ -30,7 +34,13 @@ async function main() {
       await input.fill("2");
       await input.press("Enter");
       await frame.waitForFunction(() => PDFViewerApplication.page === 2);
-      await frame.locator('.page[data-page-number="2"] canvas').first().waitFor();
+      await frame.waitForFunction(() => {
+        const pageView = PDFViewerApplication.pdfViewer.getPageView(1);
+        const pageBounds = pageView.div.getBoundingClientRect();
+        const viewerBounds = document.getElementById("viewerContainer").getBoundingClientRect();
+        return pageView.renderingState === 3 && pageBounds.bottom > viewerBounds.top && pageBounds.top < viewerBounds.bottom;
+      });
+      await frame.locator('.page[data-page-number="2"] .textLayer span').first().waitFor();
       const initialScale = await frame.evaluate(() => PDFViewerApplication.pdfViewer.currentScale);
       const zoom = frame.locator("#zoomInButton");
       if (await zoom.isVisible()) {
@@ -84,6 +94,24 @@ async function main() {
       console.log(`${name}: PDF renders with selectable text; page navigation, search, zoom, transcript, PDF integrity and accessibility pass.`);
       await context.close();
     }
+  } catch (error) {
+    if (currentPage && !currentPage.isClosed()) {
+      await currentPage.screenshot({ path: path.join("browser-qa", `${currentName}-failure.png`), fullPage: true });
+      const viewer = currentPage.frames().find((frame) => frame.url().includes("/web/viewer.html"));
+      if (viewer) {
+        console.error(
+          await viewer.evaluate(() => ({
+            currentPage: window.PDFViewerApplication?.page,
+            pages: [0, 1].map((index) => {
+              const pageView = window.PDFViewerApplication?.pdfViewer?.getPageView(index);
+              return { index, state: pageView?.renderingState, bounds: pageView?.div.getBoundingClientRect().toJSON() };
+            }),
+            viewerBounds: document.getElementById("viewerContainer")?.getBoundingClientRect().toJSON(),
+          }))
+        );
+      }
+    }
+    throw error;
   } finally {
     await browser.close();
   }
