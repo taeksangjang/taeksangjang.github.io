@@ -2,8 +2,8 @@
 layout: cv
 permalink: /cv/
 title: cv
-nav: false
-published: false
+nav: true
+published: true
 nav_order: 2
 cv_pdf: Jang_Taeksang_CV.pdf # you can also use external links here
 description: " "

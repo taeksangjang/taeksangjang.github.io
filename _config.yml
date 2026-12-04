@@ -170,8 +170,7 @@ kramdown:
 # Includes & excludes
 include: ["_pages", "_scripts"]
 exclude:
-  # Keep CV files out of the published site while the CV is hidden.
-  - assets/pdf/Jang_Taeksang_CV.pdf
+  # The PDF layout does not use this legacy CV data.
   - assets/json/resume.json
   - bin/
   - CONTRIBUTING.md
