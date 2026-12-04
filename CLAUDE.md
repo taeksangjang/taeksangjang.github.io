@@ -10,9 +10,9 @@
 
 ### CV
 
-- **Visibility**: Hidden from the published website. `_pages/cv.md` has `nav: false` and `published: false`, the `cv_pdf` social link is commented out, and `_config.yml` excludes the PDF and `assets/json/resume.json`. Restore these settings only when asked to show the CV again.
+- **Visibility**: Published at `/cv/` with a navigation link. `_pages/cv.md` has `nav: true` and `published: true`, the `cv_pdf` social link is configured, and the PDF is included in the site build. The unused legacy `assets/json/resume.json` remains excluded.
 - **CV PDF**: `assets/pdf/Jang_Taeksang_CV.pdf` — linked from the CV page
-  - Source of truth: `/Users/taeksangjang/Library/CloudStorage/Box-Box/CV/Jang_Taeksang_CV.pdf`
+  - Source of truth: `/Users/taeksangjang/Library/CloudStorage/Box-Box/CV/Jang_Taeksang_CV_Dec_2026.pdf`
 - **CV page config**: `_pages/cv.md` — sets `cv_pdf: Jang_Taeksang_CV.pdf` (TOC sidebar removed)
 - **CV layout**: `_layouts/cv.liquid` — PDF download link + full-width embedded PDF preview (uses Google Docs Viewer for mobile multi-page support)
 - **Full CV layout backup**: `_layouts/cv_full.liquid.bak` — previous layout with structured HTML sections from `resume.json` (custom heading mappings, section ordering, etc.). Rename back to `cv.liquid` to restore.
@@ -34,7 +34,7 @@
 
 ### Social links
 
-- `_data/socials.yml` — social icons are disabled on the about page (`social: false`); CV icon (`cv_pdf`) is commented out
+- `_data/socials.yml` — social icons are disabled on the about page (`social: false`); the CV PDF link (`cv_pdf`) is configured
 
 ### Footer
 
