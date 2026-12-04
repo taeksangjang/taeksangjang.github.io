@@ -2,6 +2,54 @@
  * CV shared styles
  *****************************/
 
+.cv-preview {
+  display: grid;
+  gap: 1.5rem;
+  margin: 1rem 0;
+}
+
+.cv-preview-page {
+  margin: 0;
+
+  figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--global-text-color);
+  }
+}
+
+.cv-preview-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: white;
+  border: 1px solid var(--global-divider-color);
+}
+
+.cv-text {
+  margin: 1.5rem 0;
+
+  summary {
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  h2 {
+    margin-top: 1rem;
+  }
+
+  .cv-text-content {
+    padding: 1rem 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: inherit;
+    line-height: 1.5;
+    color: inherit;
+    background: transparent;
+    border: 0;
+  }
+}
+
 div.container-link-button {
   margin-right: 0.5rem;
 }

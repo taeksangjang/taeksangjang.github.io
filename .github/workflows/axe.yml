@@ -51,6 +51,7 @@ jobs:
           sudo apt-get update && sudo apt-get install -y imagemagick
           pip3 install --upgrade jupyter
           export JEKYLL_ENV=production
+          python3 bin/update-cv-preview.py --check
           bundle exec jekyll build
       - name: Purge unused CSS 🧹
         run: |

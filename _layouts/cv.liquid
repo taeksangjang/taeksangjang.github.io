@@ -19,18 +19,34 @@ layout: default
       <p>
         <a href="{{ cv_url }}" target="_blank" rel="noopener noreferrer"> <i class="fa-solid fa-file-pdf"></i> Download CV (PDF) </a>
       </p>
-      {% if page.cv_pdf contains '://' %}
-        {% assign cv_full_url = page.cv_pdf %}
-      {% else %}
-        {% assign cv_full_url = page.cv_pdf | prepend: '/assets/pdf/' | prepend: site.url %}
+      {% assign preview = site.data.cv_preview %}
+      {% if preview.pdf_name == page.cv_pdf %}
+        <div class="cv-preview">
+          {% for cv_page in preview.pages %}
+            <figure class="cv-preview-page">
+              <img
+                class="cv-preview-image"
+                src="{{ cv_page.image | relative_url }}"
+                alt="CV page {{ forloop.index }} of {{ preview.pages.size }}. Full text is available after the preview."
+                width="{{ cv_page.width }}"
+                height="{{ cv_page.height }}"
+                loading="lazy"
+                decoding="async"
+              >
+              <figcaption>Page {{ forloop.index }} of {{ preview.pages.size }}</figcaption>
+            </figure>
+          {% endfor %}
+        </div>
+        <details class="cv-text">
+          <summary>Read CV as text</summary>
+          {% for cv_page in preview.pages %}
+            <section aria-labelledby="cv-text-page-{{ forloop.index }}">
+              <h2 id="cv-text-page-{{ forloop.index }}">Page {{ forloop.index }}</h2>
+              <pre class="cv-text-content">{{ cv_page.text | escape }}</pre>
+            </section>
+          {% endfor %}
+        </details>
       {% endif %}
-      <div class="cv-embed" style="margin-top: 1rem; overflow: hidden;">
-        <iframe
-          title="Taeksang Jang CV preview"
-          src="https://docs.google.com/gview?url={{ cv_full_url }}&embedded=true"
-          style="border: none; width: 100%; height: 1100px;"
-        ></iframe>
-      </div>
     {% endif %}
   </article>
 </div>
