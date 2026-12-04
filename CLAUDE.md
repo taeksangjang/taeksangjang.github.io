@@ -10,6 +10,7 @@
 
 ### CV
 
+- **Visibility**: Hidden from the published website. `_pages/cv.md` has `nav: false` and `published: false`, the `cv_pdf` social link is commented out, and `_config.yml` excludes the PDF and `assets/json/resume.json`. Restore these settings only when asked to show the CV again.
 - **CV PDF**: `assets/pdf/Jang_Taeksang_CV.pdf` — linked from the CV page
   - Source of truth: `/Users/taeksangjang/Library/CloudStorage/Box-Box/CV/Jang_Taeksang_CV.pdf`
 - **CV page config**: `_pages/cv.md` — sets `cv_pdf: Jang_Taeksang_CV.pdf` (TOC sidebar removed)
