@@ -40,6 +40,7 @@
 
 ### Footer
 
+- The CV page sets `footer_fixed: false` so its footer flows below the PDF viewer instead of covering it.
 - `_config.yml` `footer_text` — cleared; footer shows only "© Copyright [year] Taeksang Jang"
 
 ### Favicon
