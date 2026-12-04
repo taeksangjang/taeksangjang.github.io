@@ -77,18 +77,18 @@ jobs:
           npm install -g @axe-core/cli
           python3 -m http.server 8080 --bind 127.0.0.1 --directory _site &
           axe --chromedriver-path $(npm root -g)/chromedriver/bin/chromedriver http://127.0.0.1:8080/${{ github.event.inputs.url || env.URL }} --load-delay=1500 --exit
-      - name: Capture CV desktop and mobile previews
+      - name: Test CV PDF viewer on desktop and mobile
         if: ${{ github.event.inputs.url == 'cv/' }}
         env:
           CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
         run: |
           mkdir -p browser-qa
+          npm install --prefix "$RUNNER_TEMP/cv-browser" --no-audit --no-fund playwright@1.62.1 axe-core@4.14.1
           python3 -m http.server 8081 --bind 127.0.0.1 --directory _site > browser-qa/server.log 2>&1 &
           curl --fail --silent --retry 3 --retry-connrefused --retry-delay 1 http://127.0.0.1:8081/cv/ > /dev/null
-          timeout 45s "$CHROME_PATH" --headless --no-sandbox --disable-gpu --hide-scrollbars --screenshot=browser-qa/desktop.png --window-size=1280,3000 --virtual-time-budget=3000 http://127.0.0.1:8081/cv/
-          timeout 45s "$CHROME_PATH" --headless --no-sandbox --disable-gpu --hide-scrollbars --screenshot=browser-qa/mobile.png --window-size=390,1600 --virtual-time-budget=3000 http://127.0.0.1:8081/cv/
+          NODE_PATH="$RUNNER_TEMP/cv-browser/node_modules" node bin/check-pdfjs-viewer.cjs
       - name: Upload CV browser screenshots
-        if: ${{ github.event.inputs.url == 'cv/' }}
+        if: ${{ always() && github.event.inputs.url == 'cv/' }}
         uses: actions/upload-artifact@v4
         with:
           name: cv-browser-previews

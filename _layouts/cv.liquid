@@ -16,27 +16,39 @@ layout: default
       {% else %}
         {% assign cv_url = page.cv_pdf | prepend: 'assets/pdf/' | relative_url %}
       {% endif %}
-      <p>
+      {% assign viewer_path = '/assets/lib/pdfjs/6.5.438/web/viewer.html' | relative_url %}
+      {% assign encoded_pdf = cv_url | url_encode %}
+      {% capture viewer_url %}{{ viewer_path }}?file={{ encoded_pdf }}#zoom=page-width{% endcapture %}
+      <p class="cv-downloads">
         <a href="{{ cv_url }}" target="_blank" rel="noopener noreferrer"> <i class="fa-solid fa-file-pdf"></i> Download CV (PDF) </a>
+        <a href="{{ viewer_url }}" target="_blank" rel="noopener noreferrer">Open PDF viewer</a>
       </p>
+      <iframe id="cv-pdf-viewer" class="cv-pdf-viewer" title="Taeksang Jang CV PDF viewer" src="{{ viewer_url }}"></iframe>
       {% assign preview = site.data.cv_preview %}
       {% if preview.pdf_name == page.cv_pdf %}
-        <div class="cv-preview">
-          {% for cv_page in preview.pages %}
-            <figure class="cv-preview-page">
-              <img
-                class="cv-preview-image"
-                src="{{ cv_page.image | relative_url }}"
-                alt="CV page {{ forloop.index }} of {{ preview.pages.size }}. Full text is available after the preview."
-                width="{{ cv_page.width }}"
-                height="{{ cv_page.height }}"
-                loading="lazy"
-                decoding="async"
-              >
-              <figcaption>Page {{ forloop.index }} of {{ preview.pages.size }}</figcaption>
-            </figure>
-          {% endfor %}
-        </div>
+        <noscript>
+          <style>
+            .cv-pdf-viewer {
+              display: none;
+            }
+          </style>
+          <div class="cv-preview">
+            {% for cv_page in preview.pages %}
+              <figure class="cv-preview-page">
+                <img
+                  class="cv-preview-image"
+                  src="{{ cv_page.image | relative_url }}"
+                  alt="CV page {{ forloop.index }} of {{ preview.pages.size }}. Full text is available after the preview."
+                  width="{{ cv_page.width }}"
+                  height="{{ cv_page.height }}"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <figcaption>Page {{ forloop.index }} of {{ preview.pages.size }}</figcaption>
+              </figure>
+            {% endfor %}
+          </div>
+        </noscript>
         <details class="cv-text">
           <summary>Read CV as text</summary>
           {% for cv_page in preview.pages %}

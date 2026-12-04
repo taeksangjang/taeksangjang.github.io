@@ -1,5 +1,6 @@
 ---
 layout: cv
+main_label: CV page
 permalink: /cv/
 title: cv
 nav: true

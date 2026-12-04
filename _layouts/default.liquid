@@ -21,7 +21,12 @@
     {% include header.liquid %}
 
     <!-- Content -->
-    <main class="container mt-5">
+    <main
+      class="container mt-5"
+      {% if page.main_label %}
+        aria-label="{{ page.main_label | escape }}"
+      {% endif %}
+    >
       {% if page.toc and page.toc.sidebar %}
         {% if page.toc.sidebar == 'right' %}
           <div class="row">
