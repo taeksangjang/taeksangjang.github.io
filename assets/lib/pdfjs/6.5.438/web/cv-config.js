@@ -11,6 +11,16 @@
     const main = document.getElementById("mainContainer");
     main.setAttribute("role", "main");
     main.setAttribute("aria-label", "CV document");
+    function labelControl(id, text, className = "") {
+      const control = document.getElementById(id);
+      const label = document.createElement("label");
+      label.htmlFor = id;
+      label.textContent = text;
+      label.className = `toolbarLabel cv-control-label ${className}`;
+      control.parentElement.before(label);
+    }
+    labelControl("pageNumber", "Page");
+    labelControl("scaleSelect", "Zoom", "cv-zoom-label");
     document.removeEventListener("webviewerloaded", configure);
     try {
       parent.document.removeEventListener("webviewerloaded", configure);

@@ -13,3 +13,15 @@
 #editorModeButtons {
   display: none !important;
 }
+
+.cv-control-label {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .cv-zoom-label {
+    display: none;
+  }
+}

@@ -15,6 +15,7 @@ enabled, same-origin connections, and links to `cv-config.js` and `cv-theme.css`
 Those two files configure a read-only, scripting-disabled viewer and apply the CV
 skin. The upstream renderer, worker, localization and viewer modules are unchanged.
 The configuration labels the viewer's main landmark separately from the CV page.
+It also provides visible labels for the page number and zoom fields.
 
 On an upgrade, verify Mozilla's release digest, extract the complete matching
 legacy build, reapply these changes, update the iframe version in the CV layout,
