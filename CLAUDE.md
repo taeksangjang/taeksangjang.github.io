@@ -14,7 +14,8 @@
 - **CV PDF**: `assets/pdf/Jang_Taeksang_CV.pdf` — linked from the CV page
   - Source of truth: `/Users/taeksangjang/Library/CloudStorage/Box-Box/CV/Jang_Taeksang_CV_Dec_2026.pdf`
 - **CV page config**: `_pages/cv.md` — sets `cv_pdf: Jang_Taeksang_CV.pdf` (TOC sidebar removed)
-- **CV layout**: `_layouts/cv.liquid` — PDF download link + full-width embedded PDF preview (uses Google Docs Viewer for mobile multi-page support)
+- **CV layout**: `_layouts/cv.liquid` — PDF download link, responsive local images of every PDF page, and an expandable full text version. No external viewer or iframe is used.
+- **CV previews**: After replacing the PDF, run `python3 bin/update-cv-preview.py` (requires Poppler) and commit `assets/img/cv-preview/` plus `_data/cv_preview.json` with the PDF. CI runs `--check` to reject stale previews. To hide the CV again, exclude the preview image folder as well as the PDF and unpublish the CV page.
 - **Full CV layout backup**: `_layouts/cv_full.liquid.bak` — previous layout with structured HTML sections from `resume.json` (custom heading mappings, section ordering, etc.). Rename back to `cv.liquid` to restore.
 - **CV page data**: `assets/json/resume.json` — still present but not currently used by the simplified layout
 - **Section order** (for full layout): controlled by `jsonresume` list in `_config.yml`
