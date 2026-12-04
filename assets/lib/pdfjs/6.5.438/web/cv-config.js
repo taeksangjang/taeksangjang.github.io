@@ -6,6 +6,7 @@
     options.set("disablePreferences", true);
     options.set("defaultUrl", "");
     options.set("defaultZoomValue", "page-width");
+    options.set("sidebarViewOnLoad", 0);
     options.set("enableScripting", false);
     options.set("annotationEditorMode", -1);
     const main = document.getElementById("mainContainer");

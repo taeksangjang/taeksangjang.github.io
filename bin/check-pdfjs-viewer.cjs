@@ -41,7 +41,11 @@ async function main() {
         return pageView.renderingState === 3 && pageBounds.bottom > viewerBounds.top && pageBounds.top < viewerBounds.bottom;
       });
       await frame.locator('.page[data-page-number="2"] .textLayer span').first().waitFor();
-      const initialScale = await frame.evaluate(() => PDFViewerApplication.pdfViewer.currentScale);
+      await frame.evaluate(() => {
+        PDFViewerApplication.pdfViewer.currentScaleValue = "1";
+      });
+      await frame.waitForFunction(() => PDFViewerApplication.pdfViewer.currentScale === 1);
+      const initialScale = 1;
       const zoom = frame.locator("#zoomInButton");
       if (await zoom.isVisible()) {
         await zoom.click();
